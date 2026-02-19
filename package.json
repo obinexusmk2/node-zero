@@ -1,10 +1,11 @@
 {
   "name": "@obinexusmk2/zero",
   "version": "0.1.0",
-  "description": "A TypeScript implementation of Zero-Knowledge Proofs for Node.js",
+  "description": "A TypeScript implementation of Zero-Knowledge Proofs for Node.js — no trusted setup, clock-independent, fully deterministic",
   "publishConfig": {
     "registry": "https://r.privjs.com"
   },
+  "homepage": "https://www.github.com/obinexusmk2/node-zero#readme",
   "type": "module",
   "main": "dist/esm/index.js",
   "types": "dist/esm/types/index.d.ts",
@@ -48,7 +49,17 @@
     "test:integration": "NODE_OPTIONS=--experimental-vm-modules jest __tests__/integration",
     "prepublishOnly": "npm run build",
     "prepare": "husky install",
-    "docs": "typedoc --out docs/api src/index.ts"
+    "docs": "typedoc --out docs/api src/index.ts",
+    "example:create": "zero create -i examples/identity.json -o examples/out/alice.zid -v",
+    "example:verify": "zero verify -i examples/identity.json -k examples/out/alice.zid.key -v",
+    "example:challenge": "zero challenge -o examples/out/challenge.bin -s 64",
+    "example:prove": "zero prove -i examples/out/alice.zid -c examples/out/challenge.bin -o examples/out/proof.bin -v",
+    "example:verify-proof": "zero verify-proof -i examples/out/proof.bin -c examples/out/challenge.bin -d examples/out/alice.zid",
+    "example:derive": "zero derive -i examples/out/alice.zid -p authentication -o examples/out/alice.auth.zid -v",
+    "example:timecapsule-seal": "zero timecapsule seal -i examples/out/proof.bin -c examples/out/challenge.bin -d examples/out/alice.zid -o examples/out/alice.ztc",
+    "example:timecapsule-open": "zero timecapsule open -i examples/out/alice.ztc -d examples/out/alice.zid -s 7 -v",
+    "example:timecapsule-info": "zero timecapsule info -i examples/out/alice.ztc --sequence 7",
+    "example:all": "npm run example:create && npm run example:challenge && npm run example:prove && npm run example:verify-proof && npm run example:timecapsule-seal && npm run example:timecapsule-open"
   },
   "keywords": [
     "zero-knowledge",
@@ -57,13 +68,24 @@
     "authentication",
     "privacy",
     "security",
-    "identity"
+    "identity",
+    "schnorr",
+    "fiat-shamir",
+    "non-interactive",
+    "proof",
+    "time-capsule",
+    "obinexus",
+    "cli",
+    "typescript"
   ],
   "author": "OBINexus Computing",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/obinexuscomputing/node-zero.git"
+    "url": "https://github.com/obinexusmk2/node-zero.git"
+  },
+  "bugs": {
+    "url": "https://www.github.com/obinexusmk2/node-zero/issues"
   },
   "engines": {
     "node": ">=16.0.0"
