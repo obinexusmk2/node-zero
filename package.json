@@ -1,5 +1,5 @@
 {
-  "name": "@obinexusmk2/zero",
+  "name": "@obinexusltd/zero",
   "version": "0.1.0",
   "description": "A TypeScript implementation of Zero-Knowledge Proofs for Node.js — no trusted setup, clock-independent, fully deterministic",
   "publishConfig": {
